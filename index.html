@@ -45,6 +45,11 @@ dialog button{float:right;width:30px;height:30px}h2{margin:0;font-size:20px}p{ma
 #pitchMenu,#kick{position:fixed;left:50%;transform:translateX(-50%);border-radius:16px;white-space:nowrap}
 #pitchMenu{display:flex;bottom:111px;padding:5px;gap:5px;font-size:13px}
 #pitchMenu button{padding:10px 14px}
+#pitchMenu{max-width:96vw}
+@media(max-width:620px){
+  #pitchMenu{display:grid;grid-template-columns:1fr 1fr;bottom:90px;gap:2px}
+  #pitchMenu button{padding:8px 12px}
+}
 #pitchMenu button:hover,#kick{background:#254d46;color:white}
 #kick{bottom:95px;padding:12px 20px;box-shadow:0 3px 14px #10252248;border:1px solid #ffffff80}
 #kick:hover{background:#34695f}
@@ -58,6 +63,53 @@ dialog button{float:right;width:30px;height:30px}h2{margin:0;font-size:20px}p{ma
 #walkHint,#wicket{position:absolute;color:white;background:#173834e6;box-shadow:0 3px 14px #162c2926;border-radius:22px;white-space:nowrap}
 #walkHint{bottom:32px;left:50%;transform:translateX(-50%);font-size:13px;padding:12px 20px;transition:opacity .6s}
 #walkHint.fade{opacity:0}
+#throwUI,#throwResult{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#throwUI{display:grid;justify-items:center;gap:8px}
+#throwUI[hidden],#throwUI [hidden],#throwResult[hidden]{display:none}
+#throwResult,#throwGauge{padding:10px 15px;color:white;background:#122f2dec;box-shadow:0 4px 18px #132f3440;border-radius:17px;font-size:13px}
+#throwGauge{display:flex;align-items:center;gap:14px}
+#throwGauge small{color:#e0ede4;letter-spacing:0;font-size:12px;margin:3px 0 0}
+#throwDial{position:relative;border-radius:50%;width:86px;height:86px;background:conic-gradient(#fff 44%,#66d787 44% 74%,#ffac3c 74% 92%,#ff5140 92%)}
+#throwDial:before,#throwDial:after{position:absolute;content:"";inset:15px;background:#173934;border-radius:50%}
+#throwDial:after{inset:44%;background:#ffda83}
+#throwNeedle{position:absolute;inset:0;will-change:transform}
+#throwNeedle:before{content:"";position:absolute;top:1px;bottom:43%;left:calc(50% - 2px);width:4px;background:#ffe59d;border-radius:5px;box-shadow:0 0 0 1.5px #273933}
+#throwBar{position:relative;margin:10px 0 4px;background:#ffffff3b;width:196px;height:10px;border-radius:9px}
+#throwForce{position:absolute;inset:0;transform-origin:left;background:linear-gradient(90deg,#8ae5b7,#f8ce66);border-radius:9px}
+#throwTarget{position:absolute;top:-4px;bottom:-4px;width:4px;transform:translateX(-50%);border-radius:3px;background:#fff;box-shadow:0 0 0 2px #20463e}
+#throwButtons{display:flex;gap:6px}
+#throwButtons button{padding:13px 17px;font-weight:700;color:white;background:#204c42;border:1px solid #ffffffab;border-radius:16px;box-shadow:0 3px 10px #10252240;-webkit-touch-callout:none}
+#throwButtons #throwDrop{background:#17332cbf;font-weight:400}
+#throwButtons button:active{background:#356355}
+#throwUI:not([hidden])~#walkHint,#throwResult:not([hidden])~#walkHint{display:none}
+#throwResult{bottom:54px}
+@media(any-pointer:coarse),(max-width:810px){
+  #throwUI{bottom:calc(44px + env(safe-area-inset-bottom))}
+  #throwButtons button{font-size:13px;padding:14px 12px}
+  #throwButtons kbd{display:none}
+  #throwResult{bottom:12px;font-size:12px}
+}
+@media(max-width:540px){
+  #throwUI{bottom:calc(92px + env(safe-area-inset-bottom))}
+  #throwGauge{position:absolute;bottom:calc(100dvh - 324px)}
+  #throwButtons{flex-direction:column}
+  #throwButtons button{padding:12px 10px}
+  #throwButtons #throwDrop{padding:7px}
+  #walkUI:has(#throwUI:not([hidden])) #stick{width:88px;height:88px;left:10px}
+}
+@media(max-height:520px){
+  #throwUI{bottom:14px;gap:5px}
+  #throwGauge{padding:7px 12px}
+  #throwDial{width:66px;height:66px}
+  #throwGauge small{font-size:11px}
+  #throwButtons button{padding:10px 15px}
+}
+@media(min-width:720px){
+  #throwUI{left:auto;right:12%;transform:none}
+}
+@media(any-pointer:coarse) and (min-width:720px){
+  #throwUI{right:120px}
+}
 kbd{font:600 12px Arial;border:1px solid #ffffff70;border-radius:5px;padding:2px 5px;margin-right:5px}
 #wicket{transform:translate(-50%,calc(-100% - 16px));font-size:12px;padding:6px 12px}
 #meters{color:#ffda99;margin-left:4px}
@@ -143,7 +195,8 @@ nav button{padding:12px 10px;flex-direction:column;font-size:12px}
 #musicFoot #addSongs:hover{background:#d4e6dc}
 #musicFoot label{display:flex;align-items:center;gap:6px;color:#526861;font-size:12px}
 #musicFoot input{width:106px}
-#songList{margin:12px -5px 0;max-height:166px;overflow:auto;scrollbar-width:thin;border-top:1px solid #dce5df;padding-top:4px}
+#songList{margin:12px -5px 0;max-height:240px;overflow:auto;scrollbar-width:thin;border-top:1px solid #dce5df;padding-top:4px}
+#musicNote{line-height:1.6}
 #songList button{width:100%;height:39px;padding:0 10px;font-size:13px;border-radius:10px}
 #songList button[aria-current=true]{background:#e3ede7;font-weight:600}
 .songTitle{text-align:left;flex:1}
@@ -298,6 +351,46 @@ html{overflow:hidden}
 @media(max-height:540px) and (max-width:620px){
   .walking #climate{top:68px}
 }
+#boardPick{display:flex;gap:8px;margin-top:9px}
+#boardPick button{flex:1;flex-direction:column;gap:3px;background:#f4ebd6;font-weight:700;font-size:17px;padding:12px 0}
+#boardPick button:hover{box-shadow:inset 0 0 0 2px #387963}
+#boardPick button+button{background:#e7ecee}
+#boardPick span{font-size:12px;color:#526760;font-weight:400}
+#boardPick svg{width:52px;height:52px;stroke-width:1.4}
+#sports.playingBoard{padding:14px;max-width:98vw;max-height:98dvh;width:fit-content;background:#faf8f1}
+#sports.playingBoard #sportsMenu,#boardGame[hidden]{display:none}
+#boardGame{display:flex;align-items:center;gap:20px}
+#chessBoard{display:block;width:min(540px,calc(97vw - 230px),calc(86dvh - 32px));height:auto;stroke:none;fill:none;cursor:pointer;touch-action:manipulation;user-select:none;border-radius:11px;background:#e3b476;box-shadow:0 2px 0 #88512a,0 4px 9px #63380f23}
+#boardControls{width:176px;text-align:center;display:grid;gap:10px;align-items:center}
+#boardControls small{font-size:12px;letter-spacing:1px}
+#boardTitle{font:700 27px/1.4 KaiTi,STKaiti,serif;letter-spacing:3px;margin:0}
+#boardTurn{color:#a64c2a;font-weight:bold;font-size:16px}
+#sports #boardHelp{margin:0;font-size:12px;min-height:42px}
+#boardControls button{font-size:14px;padding:10px 6px;background:#e2ebe4;border-radius:12px}
+#boardControls button:disabled{opacity:.45;cursor:default}
+#boardControls button:hover{background:#cedfd5}
+#boardControls #boardExit{background:#244d43;color:white}
+#boardActions{display:flex;gap:6px}#boardActions button{flex:1}
+@media(max-width:630px) and (min-height:500px){
+  #sports.playingBoard{padding:10px}
+  #boardGame{flex-direction:column;gap:14px}
+  #chessBoard{width:min(93vw,calc(87dvh - 141px))}
+  #boardControls{width:100%;grid-template-columns:1fr 1fr 1fr;gap:5px}
+  #boardControls small{font-size:11px;letter-spacing:0;margin:0}
+  #boardTitle{font-size:19px}
+  #boardTurn{font-size:14px}
+  #boardActions{grid-column:1/3}
+  #sports #boardHelp{grid-column:1/-1;min-height:24px}
+}
+@media(max-height:540px){
+  #boardControls{gap:6px;width:147px}
+  #boardControls button{padding:8px 4px}
+  #boardPick button{flex-direction:row;flex-wrap:wrap;font-size:14px;padding:5px}
+  #boardPick svg{width:28px;height:28px}
+  #boardPick span{display:none}
+  #sportsLevel{margin:6px 0}
+  #sports #sportsMenu p{font-size:12px}
+}
 </style>
 <style>
 body.turned{position:fixed;inset:0 auto auto 0;width:var(--screen-w);height:var(--screen-h);
@@ -326,6 +419,7 @@ body.turned #memory.screening:not(.portrait){width:calc(var(--screen-w) - 28px)}
 <nav class="glass" aria-label="校园视角"></nav>
 <div class="glass" id="pitchMenu" hidden>
   <button id="playLarge">去大场踢球</button><button id="playSmall">去小场踢球</button>
+  <button id="playPut">去扔铅球</button><button id="playBasket">去投篮</button>
 </div>
 <div id="tools" class="glass">
 <button id="orbit" title="环绕浏览" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9c-5 6 4 10 14 7 7-2 4-7-1-8M4 5v5h5"/><path d="m11 6 5 6-6 1z"/></svg></button>
@@ -376,7 +470,7 @@ body.turned #memory.screening:not(.portrait){width:calc(var(--screen-w) - 28px)}
       <input type="file" id="songFiles" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" multiple hidden>
       <label>音量<input id="musicVolume" type="range" min="0" max="100" value="38"></label>
     </div>
-    <div id="musicNote" role="status">本地歌曲仅在本次打开时可用</div>
+    <div id="musicNote" role="status"></div>
   </div>
 </section>
 <button id="sportOpen" class="glass"><svg viewBox="0 0 24 24"><path d="M5 12Q3 7 8 4a7 7 0 0 1 10 9q-1 3-6 3l-6 6-3-3 5-5Z"/><path d="m6 10 7 6"/><circle cx="19" cy="19" r="2.5"/></svg>AI 对打</button>
@@ -397,6 +491,20 @@ body.turned #memory.screening:not(.portrait){width:calc(var(--screen-w) - 28px)}
     <button id="stopLap">退出跑操</button>
   </section>
   <button id="courtPlay" hidden></button>
+  <div id="throwUI" hidden>
+    <div id="throwGauge" hidden>
+      <div id="throwDial" hidden><div id="throwNeedle"></div></div>
+      <div><strong id="throwLabel"></strong>
+        <div id="throwBar" hidden><div id="throwForce"></div><div id="throwTarget"></div></div>
+        <small id="throwHint"></small>
+      </div>
+    </div>
+    <div id="throwButtons">
+      <button id="throwAction"><kbd>G</kbd><span></span></button>
+      <button id="throwDrop" hidden>放回</button>
+    </div>
+  </div>
+  <div id="throwResult" role="status" hidden></div>
   <button id="kick" hidden title="朝视线方向射门"><kbd>K</kbd>射门</button>
   <div id="wicket" hidden>小门 <span id="meters"></span></div>
   <div id="views" class="glass" role="group" aria-label="校园漫游">
@@ -446,6 +554,7 @@ body.turned #memory.screening:not(.portrait){width:calc(var(--screen-w) - 28px)}
   </div>
 </dialog>
 <dialog id="sports" aria-labelledby="sportsTitle">
+  <div id="sportsMenu">
   <div class="head"><h2 id="sportsTitle">校园 AI 对打</h2><button id="sportsClose" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
   <div id="sportsLevel" role="group" aria-label="AI 难度">
     <button aria-pressed="false">入门</button><button aria-pressed="true">标准</button><button aria-pressed="false">挑战</button>
@@ -454,7 +563,22 @@ body.turned #memory.screening:not(.portrait){width:calc(var(--screen-w) - 28px)}
     <button id="playTable"><svg viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(35 36 36)"><rect x="31" y="32" width="10" height="36" rx="3" fill="#c58b49"/><ellipse cx="36" cy="25" rx="19" ry="22" fill="#cf5039"/><path d="M19 35h34" stroke-width="3"/></g><circle cx="52" cy="52" r="9" fill="#fffcf1"/></svg>乒乓球<span></span></button>
     <button id="playBird"><svg viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(34 36 36)"><path d="M36 38v28" stroke-width="3"/><ellipse cx="36" cy="22" rx="14" ry="19" fill="#fffdf6" stroke-width="3"/><path d="M30 6v32m6-35v38m6-35v32M24 13h24M22 19h28M22 25h28M24 31h24" opacity=".5"/></g><path d="m41 51 5-20 18 8-13 16z" fill="#fff"/><path d="m44 46 11 5-5 6q-10 6-9-5z" fill="#e6a032"/></svg>羽毛球<span></span></button>
   </div>
-  <p>先得 7 分获胜。左右移动对准落点，提示变黄时击球。按住方向键控制回球方向，快攻的时机更短。</p>
+  <div id="boardPick">
+    <button id="playGomoku"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M10 2v48M26 2v48M42 2v48M2 10h48M2 26h48M2 42h48" stroke="#af9465"/><g fill="#253332"><circle cx="10" cy="42" r="7"/><circle cx="26" cy="26" r="7"/><circle cx="42" cy="10" r="7"/></g><g fill="#fff"><circle cx="26" cy="10" r="7"/><circle cx="42" cy="26" r="7"/></g></svg>五子棋<span>河畔西亭</span></button>
+    <button id="playXiangqi"><svg viewBox="0 0 52 52" aria-hidden="true" style="stroke:#a13527"><circle cx="26" cy="26" r="23" fill="#f6d395"/><circle cx="26" cy="26" r="19"/><text x="26" y="35" font-size="25" text-anchor="middle" fill="#a13527" stroke="none" font-family="KaiTi,serif">帥</text></svg>象棋<span>河畔东亭</span></button>
+  </div>
+  <p>球类先得 7 分获胜，提示变黄时击球。棋类由你先手，点棋盘落子。</p>
+  </div>
+  <div id="boardGame" hidden>
+    <svg id="chessBoard" xmlns="http://www.w3.org/2000/svg" aria-label="棋盘"></svg>
+    <div id="boardControls">
+      <small id="boardMeta"></small><h2 id="boardTitle"></h2>
+      <div id="boardTurn" role="status"></div>
+      <p id="boardHelp"></p>
+      <div id="boardActions"><button id="boardUndo">悔棋</button><button id="boardReset">重开</button></div>
+      <button id="boardExit">退出对局</button>
+    </div>
+  </div>
 </dialog>
 <div id="playHUD" hidden>
   <div id="playMode" class="glass"></div>
@@ -698,6 +822,131 @@ function buildMonument({T,group,origin,face,box,inscription}){
   }
 }
 if(typeof module!=='undefined')module.exports=buildMonument;
+
+</script><script>
+// Riverbank chess pavilions. Local dimensions use the campus plan grid.
+function buildPavilions({group,origin,box,line,face,circle,scale}){
+  const ink='#34444a',jade='#36665f',red='#923f31',gold='#e3b56a',rock='#a39f92',cream='#e0daca';
+  const sides=[-1,1];
+  function drum(x,z,y,h,r,R,c,n=16){
+    const point=(i,r,y)=>[x+r*Math.cos(2*Math.PI*i/n),y,z+r*Math.sin(2*Math.PI*i/n)];
+    for(let i=0;i<n;i++)face(c,point(i,r,y),point(i,R,y+h),point(i+1,R,y+h),point(i+1,r,y));
+    circle(x,z,0,R,y+h,c,n)
+  }
+  function roof(){
+    // Four swept tiled slopes, rolled hips and a separate soffit.
+    const corners=[[7,5],[-7,5],[-7,-5],[7,-5],[7,5]];
+    for(let s=0;s<4;s++){
+      const [x,z]=corners[s],[u,v]=corners[s+1],n=x===u?18:26;
+      function p(i,j,dy=0){
+        const a=i/n,t=j/6,k=1-t;
+        return [(x+(u-x)*a)*k,6.92+2.85*t*t+.85*k*k*Math.pow(2*a-1,4)+dy,(z+(v-z)*a)*k]
+      }
+      for(let i=0;i<n;i++){
+        for(let j=0;j<6;j++){
+          const A=p(i,j),B=p(i+1,j),C=p(i+1,j+1),D=p(i,j+1);
+          if(j===5)face(ink,A,B,D);else face(ink,A,B,C,D);
+          // Give each swept corner a cap that follows both adjoining slopes.
+          for(const sign of i===0?[1]:sides){
+            const a=i+(i===0?.28:.073*sign),h=i===0?.22:.055;
+            face(i===0?'#60777a':'#495e65',p(i,j,h),p(a,j),p(a,j+1),p(i,j+1,h))
+          }
+          if(i===n-1)face('#60777a',p(n,j,.22),p(n-.28,j),p(n-.28,j+1),p(n,j+1,.22))
+        }
+        for(const [a,b,c] of [[0,-.22,ink],[-.22,-.29,gold],[-.29,-.43,red]])
+          face(c,p(i,0,a),p(i+1,0,a),p(i+1,0,b),p(i,0,b));
+        face('#683c31',p(i,0,-.43),p(i+1,0,-.43),[0,7.1,0])
+      }
+    }
+    drum(0,0,9.61,.42,.64,.4,ink);drum(0,0,10.03,.32,.21,.35,gold);drum(0,0,10.35,.68,.35,.035,gold)
+  }
+  // Stroke paths keep the gold lettering in the exported model as well.
+  function plaque(title){
+    const glyphs={
+      '五':[[1,1,9,1],[4.5,1,3,9],[1.6,4.3,7.6,4.3,7.2,9],[.4,9,9.6,9]],
+      '子':[[1.6,1.1,8.4,1.1,5,4.2,5,8.9,4.6,9.6,3,9],[.4,5.5,9.6,5.5]],
+      '棋':[[2.2,.2,2.2,9.8],[.3,2.8,4,2.8],[2.2,3,.2,7.3],[2.2,4,3.6,5.7],
+        [4,1.9,9.6,1.9],[5,.3,5,7],[8.4,.3,8.4,7],[5,3.6,8.4,3.6],[5,5.3,8.4,5.3],
+        [3.5,7,9.9,7],[5.9,7.7,3.6,9.6],[7.6,7.7,9.7,9.6]],
+      '象':[[3.4,.1,.6,2.8],[2.6,1,7.1,1,5.7,2.5],[1.7,2.5,8.6,2.5,8.6,4.3,1.7,4.3,1.7,2.5],
+        [5.2,2.5,4.7,4.3,1,6],[4,4.8,5.4,6,5.9,8.3,5.4,9.5,3.9,9.4],[4.5,5.6,.9,7.7],[5.4,7,.8,9.4],
+        [8.8,4.9,5.6,6.8],[6.4,6.4,7.4,7.8,9.8,9]]
+    };
+    box(0,3.87,4.05,.18,4.79,1.52,'#643829');
+    box(0,3.98,3.94,.05,4.85,1.4,gold);
+    box(0,4.02,3.83,.04,4.9,1.3,'#153d3c');
+    [...title].forEach((char,i)=>{
+      const mid=(i-(title.length-1)/2)*1.17;
+      for(const path of glyphs[char])for(let j=2;j<path.length;j+=2){
+        const a=mid+(path[j-2]-5)*.093,b=6.015-path[j-1]*.093;
+        const x=mid+(path[j]-5)*.093,y=6.015-path[j+1]*.093;
+        const k=.041/Math.hypot(x-a,y-b),u=(x-a)*k,v=(y-b)*k;
+        face('#ffdc8c',[a-u-v,b-v+u,4.05],[a-u+v,b-v-u,4.05],[x+u+v,y+v-u,4.05],[x+u-v,y+v+u,4.05])
+      }
+    })
+  }
+  function furniture(chess){
+    for(const x of [-2.65,2.65]){
+      drum(x,0,.5,.45,.56,.4,rock);drum(x,0,.95,.32,.4,.55,rock);
+      drum(x,0,1.27,.15,.61,.61,cream)
+    }
+    drum(0,0,.5,.22,.96,.82,rock);drum(0,0,.72,.91,.63,.51,'#bcb9ae');
+    drum(0,0,1.63,.16,.71,1.55,rock,32);drum(0,0,1.79,.24,1.58,1.58,cream,32);
+    drum(0,0,2.03,.055,1.58,1.52,'#ccc8b9',32);
+    box(0,0,2,2.06,2.085,.06,'#925733');box(0,0,1.96,2.02,2.145,.019,'#e3b878');
+    const w=chess?8:14,h=chess?9:14,d=1.78/h;
+    const X=i=>(i-w/2)*d,Z=i=>(i-h/2)*d;
+    const mark=(a,b,c,e)=>line(X(a),Z(b),X(c),Z(e),.011,2.168,'#654125');
+    for(let j=0;j<=h;j++)mark(0,j,w,j);
+    for(let i=0;i<=w;i++){
+      if(chess&&i&&i<w){mark(i,0,i,4);mark(i,5,i,9)}
+      else mark(i,0,i,h)
+    }
+    if(chess){
+      for(let j of [0,7]){mark(3,j,5,j+2);mark(5,j,3,j+2)}
+      for(let s of [0,1]){
+        const piece=(i,j)=>{
+          const x=X(i),z=Z(s?h-j:j),c=s?'#bc3923':'#283b3e';
+          drum(x,z,2.17,.068,.091,.088,'#ffe1a5',12);
+          circle(x,z,.062,.011,2.24,c,12);circle(x,z,0,.035,2.241,c,8)
+        };
+        for(let i=0;i<9;i++)piece(i,0);
+        for(let i of [1,7])piece(i,2);
+        for(let i=0;i<9;i+=2)piece(i,3)
+      }
+    }else{
+      for(let i of [3,7,11])for(let j of [3,7,11])circle(X(i),Z(j),0,.023,2.17,ink,8);
+      [[7,7],[6,7],[8,6],[7,6],[6,8],[9,5],[8,7],[8,8],[7,8],[9,7],[5,9]].forEach(([i,j],k)=>
+        drum(X(i),Z(j),2.169,.052,.061,.044,k%2?'#fffdf6':'#20252c',12))
+    }
+  }
+  return [[552,623.5,'gomoku','五子棋'],[909,623.5,'xiangqi','象棋']].map(([planX,planZ,kind,title])=>{
+    group('北岸 · '+title+'亭');origin(planX,planZ);
+    box(0,0,12.8,9.5,.1,.2,rock);box(0,0,12.3,9,.3,.2,cream);
+    box(0,0,11.4,8.1,.502,0,'#c6c1b3');
+    for(const s of sides){
+      box(0,s*3.55,11.8,.44,5.8,.76,red);
+      box(0,s*3.55,11.9,.47,6,.29,jade);
+      box(s*5.05,0,.46,8.7,5.81,.7,red);
+      box(s*5.05,0,.49,8.8,6,.28,jade);
+      for(const t of sides){
+        const x=s*5.05,z=t*3.55;
+        box(x,z,1.03,1.03,.5,.29,rock);drum(x,z,.79,.46,.54,.39,cream);
+        drum(x,z,1.25,4.81,.33,.33,red);
+        for(const y of [1.28,5.26,5.46])drum(x,z,y,.095,.36,.36,gold);
+        for(let i=0;i<3;i++)box(x,z,1+i*.6,.9+i*.44,5.57+i*.33,.31,i===1?gold:red);
+        const a=x-s*1.24;
+        drum(a,z,5.18,.62,.036,.036,gold);
+        drum(a,z,5,.31,.44,.21,'#d44625');drum(a,z,4.57,.43,.44,.44,'#eb582b');
+        drum(a,z,4.33,.24,.24,.44,'#d44625');drum(a,z,4.22,.11,.23,.23,gold);
+        drum(a,z,3.91,.31,.075,.045,red)
+      }
+    }
+    roof();plaque(title);furniture(kind==='xiangqi');
+    return {kind,title,planX,planZ,x:(planX-730)*scale,z:(planZ-738)*scale,y:.5*scale}
+  })
+}
+if(typeof module!=='undefined')module.exports=buildPavilions;
 
 </script><script>
 // Local plan units match the working reference grid. X east, Z south, Y up.
@@ -1835,6 +2084,28 @@ function buildCampus(T) {
     box(70.8+j*2.37,-62+j*8,2.3,.5,1.34,0,chalk)
   }
   for(let s of sides)arc(0,s*83,0,s<0?pi:0,s<0?2*pi:pi,69,1.2,'#b45040',60);
+  // South bend. In the sideways reference the west end is at the top.
+  const pit={x:(ox+7-730)*scale,z:(oz+125-738)*scale,y:1.32*scale,
+    width:42*scale,depth:27*scale};
+  root.userData.throwSports={pit,courts:[]};
+  box(7,125,42.9,27.9,1.21,.085,'#f1e3c6');
+  box(7,125,42,27,1.295,.025,'#e5c491');
+  // Keep sand texture independent of the existing planting and facade seeds.
+  for(let i=1;i<=500;i++){
+    const x=7+20.6*Math.sin(i*8.1)*Math.sqrt((i*173%499)/499);
+    const z=111.8+(i*193%503)*26.4/503;
+    box(x,z,.11+(i%6)*.082,.095,1.324,0,i%2?'#f1d7ab':'#cda66e',Math.sin(i)*.44)
+  }
+  for(const s of sides){
+    for(let m=0;m<=20;m++){
+      const x=-13+m/scale;
+      box(x,125+s*12.92,.095,m%5?.42:1,1.33,0,m%5?'#97734f':'#794c2a')
+    }
+  }
+  for(const z of [117,125,133]){
+    circle(-12,z,.77,.12,1.334,'#fff5da',32);
+    box(-10.7,z,.2,3.5,1.335,0,'#fff5da')
+  }
   for(let i=0;i<16;i++)box(0,-97.5+13*i,134,13,1.4,0,i%2?'#57995b':'#69a65f');
   function mark(x,z,w,d){box(x,z,w,d,1.58,0,chalk)}
   circle(0,0,17,.48,1.57,chalk,50);mark(0,0,128,.48);circle(0,0,0,.9,1.55,white);
@@ -1924,6 +2195,9 @@ function buildCampus(T) {
   box(356,435,151,128,.6,.56,'#b3735c');
   for(let i=0;i<4;i++)for(let j=0;j<2;j++){
     origin(299+37.5*i,404+62*j);
+    const court={x:(ox-730)*scale,z:(oz-738)*scale,y:1.25*scale,
+      width:34*scale,depth:59*scale,hoops:[]};
+    root.userData.throwSports.courts.push(court);
     box(0,0,34,59,1.19,0,'#4c9985');box(0,0,29,54,1.25,0,'#70a884');
     box(0,0,29,.32,1.35,0,white);circle(0,0,3.5,.29,1.36,white,20);
     for(let s of sides){
@@ -1931,7 +2205,26 @@ function buildCampus(T) {
       box(0,22*s,9,10,1.31,0,'#c78c66');circle(0,17*s,3.3,.28,1.35,white,18);
       arc(0,24*s,12.3,s>0?pi:0,s>0?2*pi:pi,.27,1.36,white,22);
       box(0,s*28,.53,.53,1.3,6,dark);box(0,s*26.6,.4,3,7,.41,dark);
-      box(0,s*25,3.5,.25,6.9,2.1,white);circle(0,24*s,1,.21,7,red,10)
+      const rim=1.25+3.05/scale,rad=.35/scale,orange='#e75024';
+      const hz=s*24,bz=s*25;
+      court.hoops.push({x:court.x,z:court.z+hz*scale,y:rim*scale,r:rad*scale,
+        boardZ:court.z+s*24.875*scale,side:s});
+      box(0,bz,3.5,.25,rim-.32,2.1,white);
+      for(const t of sides){
+        box(.64*t,bz-s*.14,.08,.04,rim+.55,1,red);
+        box(0,bz-s*.14,1.35,.04,rim+.55+.48*t,.09,red)
+      }
+      box(0,hz+s*.82,.33,.5,rim-.14,.15,orange);
+      const net=(a,k)=>[Math.cos(a)*rad*(1-.39*k),rim-k*.93,hz+Math.sin(a)*rad*(1-.39*k)];
+      for(let n=0;n<24;n++){
+        const a=n*pi/12,b=a+pi/12;
+        line(rad*cos(a),hz+rad*sin(a),rad*cos(b),hz+rad*sin(b),.087,rim-.048,orange,.096);
+        if(n%2===0)for(const t of sides){
+          const p=net(a,0),q=net(a+t*pi/3,1);
+          face(white,p,[p[0]+.031,p[1],p[2]+.018],[q[0]+.031,q[1],q[2]+.018],q)
+        }
+      }
+      circle(0,hz,.61*rad-.02,.04,rim-.93,white,24)
     }
   }
   function badmintonNet(top,markedCourt=false){
@@ -2082,6 +2375,8 @@ function buildCampus(T) {
       box(0,2.8,4.9,3.3,2.55,.85,glass);box(0,2.8,4,3.2,3.4,.26,wall)
     }
   }
+  const addPavilions=typeof module==='undefined'?buildPavilions:require('./pavilions.js');
+  root.userData.pavilions=addPavilions({group,origin,box,line,face,circle,scale});
   // A deterministic planting plan, with faceted crowns and varied heights.
   group('绿化 · 行道树与庭院');
   const crown=new T.DodecahedronGeometry(1,0).attributes.position;
@@ -2089,6 +2384,7 @@ function buildCampus(T) {
   function tree(x,z,r=5,y=.45){
     r*=.75+.52*random();
     const h=r*(1.35+random()*.8),c=pick(greens),a=random()*pi;
+    if(root.userData.pavilions.some(p=>Math.abs(x-p.planX)<10&&Math.abs(z-p.planZ)<7))return;
     root.userData.planting.push([(x-730)*scale,y*scale,(z-738)*scale,r*scale,h*scale,a]);
     box(x,z,.88,.88,y,h,'#735537');
     for(let i=0;i<crown.count;i++){
@@ -2605,6 +2901,7 @@ function createWalker(T){
       }
       shoe.rotation.x=-.78*(thigh.rotation.x+knee.rotation.x);
       arm.rotation.x=-step*swing-.12-tuck*s*.62;
+      arm.rotation.y=0;
       arm.rotation.z=s*(.11+.42*tuck+.23*kick);
       elbow.rotation.x=.28+gait*(running?.82:.19)+tuck*.32
     }
@@ -2627,7 +2924,17 @@ function createWalker(T){
     }
   }
   pose(0,0,false);
-  return {root,pose,setSeason,racketPlayer}
+  function throwPose(put,follow){
+    torso.rotation.y=0;torso.rotation.x=-.035-.09*follow;
+    for(const {s,arm,elbow} of limbs){
+      if(put&&s<0)continue;
+      arm.rotation.x=(put?.86:1.46)+follow*(put?1.11:.74);
+      arm.rotation.y=put?0:(s<0?-.6:-.085);
+      arm.rotation.z=put?.08:0;
+      elbow.rotation.x=(put?2.04:1.1)*(1-follow*.94)
+    }
+  }
+  return {root,pose,setSeason,racketPlayer,throwPose}
 }
 
 </script><script>
@@ -2778,6 +3085,285 @@ function createFootballs(T,scene,pitches){
 if(typeof module!=='undefined')module.exports=createFootballs;
 
 </script><script>
+// Local sport simulation, in metres and milliseconds. No rendering dependencies.
+function createThrowGame({pit,courts}){
+  const gravity=9.81,period=2400,chargeTime=1450;
+  const balls=[],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  let held=null,pressed=null,picked=0,score=0;
+  function restore(ball){
+    if(held===ball){held=null;pressed=null}
+    Object.assign(ball,ball.home,{state:'ready',vx:0,vy:0,vz:0,until:0,scored:false,landed:false})
+  }
+  function add(field,x,z,put){
+    const r=put?.14:.17,b={field,put,r,home:{x,z,y:field.y+r+.009}};
+    restore(b);balls.push(b)
+  }
+  for(const lane of [-1,0,1])add(pit,pit.x-pit.width*19/42,pit.z+lane*pit.depth*8/27,true);
+  for(const court of courts)add(court,court.x,court.z-7.35,false);
+  function near(p){
+    let min=2.25,chosen=null;
+    for(const b of balls){
+      if(b.state!=='ready'&&!(b.landed&&!b.put&&b.y-b.field.y<.6))continue;
+      const distance=Math.hypot(b.x-p.x,b.z-p.z);
+      if(Math.abs(p.y-b.field.y)<.6&&distance<min){chosen=b;min=distance}
+    }
+    return chosen
+  }
+  function pick(b,now){
+    restore(b);held=b;b.state='held';picked=now;pressed=null
+  }
+  function meter(now){
+    if(held?.put){
+      const phase=((now-picked)%period)/period;
+      const level=phase<.44?0:phase<.74?1:phase<.92?2:3;
+      return {phase,level}
+    }
+    return {phase:pressed===null?0:clamp((now-pressed)/chargeTime,0,1)}
+  }
+  function aim(p,yaw){
+    const field=held.field;
+    if(held.put)return {angle:yaw};
+    const [a,b]=field.hoops;
+    const dot=h=>(h.x-p.x)*Math.sin(yaw)-(h.z-p.z)*Math.cos(yaw);
+    const hoop=dot(a)>=dot(b)?a:b;
+    const angle=Math.atan2(hoop.x-p.x,p.z-hoop.z);
+    const d=Math.max(.1,Math.hypot(hoop.x-p.x,hoop.z-p.z)-.4);
+    // Fixed release angle except close to the basket. Solve the same arc
+    // for the marker only. Actual speed always comes from the button hold.
+    const rise=hoop.y-field.y-1.84;
+    const slope=Math.max(1.45,2.45*rise/d);
+    const desired=Math.sqrt(gravity*d*d*(1+slope*slope)/(2*(d*slope-rise)));
+    return {angle,hoop,d,slope,target:(desired-4.6)/9.5}
+  }
+  function launch(p,yaw,now){
+    const b=held,guide=aim(p,yaw),{phase,level}=meter(now);
+    const dx=Math.sin(guide.angle),dz=-Math.cos(guide.angle);
+    const gradient=b.put?.83:guide.slope;
+    const v=b.put?[5.4,8.7,11.1,13.2][level]:4.6+9.5*phase;
+    const speed=v/Math.hypot(1,gradient);
+    b.x=p.x+.4*dx;b.z=p.z+.4*dz;b.y=b.field.y+1.84;
+    b.x0=b.x;b.z0=b.z;b.vx=dx*speed;b.vz=dz*speed;b.vy=speed*gradient;
+    b.until=now+(b.put?5000:8000);b.last=now;b.state='flying';
+    b.hoop=guide.hoop;pressed=null;held=null;
+    return {b,phase,level,angle:guide.angle}
+  }
+  function hoopContact(b,previousY,events){
+    const h=b.hoop,dx=b.x-h.x,dz=b.z-h.z,dy=b.y-h.y;
+    const d=Math.hypot(dx,dz);
+    if(previousY>h.y&&dy<=0&&d<h.r-b.r&&!b.scored&&!b.landed){
+      b.scored=true;score++;events.push({b,text:'进球！ · 累计 '+score+' 球'})
+    }
+    // Rim as a torus and a flat backboard. Reverse only the incoming normal.
+    const gap=d-h.r,n=Math.hypot(gap,dy);
+    if(d>0&&n>0&&n<b.r+.022){
+      const nx=dx/d*gap/n,ny=dy/n,nz=dz/d*gap/n;
+      const vn=b.vx*nx+b.vy*ny+b.vz*nz;
+      if(vn<0){b.vx-=1.62*vn*nx;b.vy-=1.62*vn*ny;b.vz-=1.62*vn*nz}
+    }
+    if(Math.abs(dx)<.92+b.r&&dy>-.17-b.r&&dy<.94+b.r&&
+       (h.boardZ-b.z)*h.side<b.r&&b.vz*h.side>0&&Math.abs(h.boardZ-b.z)<b.r){
+      b.z=h.boardZ-h.side*b.r;b.vz*=-.66
+    }
+    if(b.scored&&dy<0&&dy>-.48){b.vx*=.83;b.vz*=.83}
+  }
+  function advance(now){
+    const events=[];
+    for(const b of balls){
+      if(!b.until)continue;
+      if(now>=b.until){restore(b);continue}
+      if(b.state!=='flying')continue;
+      let dt=Math.max(0,(now-b.last)*.001);b.last=now;
+      while(dt>0){
+        const t=Math.min(1/180,dt),prev=b.y;
+        b.x+=b.vx*t;b.z+=b.vz*t;b.y+=b.vy*t-.5*gravity*t*t;b.vy-=gravity*t;dt-=t;
+        if(!b.put)hoopContact(b,prev,events);
+        const f=b.field;
+        if(b.y<=f.y+b.r+.009){
+          b.y=f.y+b.r+.009;
+          if(!b.landed){
+            b.landed=true;
+            if(b.put){
+              events.push({b,text:'落点 '+Math.hypot(b.x-b.x0,b.z-b.z0).toFixed(2)+' 米'});
+              b.state='rest';break
+            }
+            if(!b.scored)events.push({b,text:'未命中 · 捡球再试'})
+          }
+          b.vy=b.vy<-.8?-b.vy*.57:0;
+          const friction=b.vy?.59:.979;
+          b.vx*=friction;b.vz*=friction;
+          if(!b.vy&&Math.hypot(b.vx,b.vz)<.035){b.state='rest';break}
+        }
+        if(!b.put&&(Math.abs(b.x-f.x)>f.width/2||Math.abs(b.z-f.z)>f.depth/2)){
+          if(!b.landed)events.push({b,text:'篮球出界 · 已归位'});
+          restore(b);break
+        }
+      }
+    }
+    return events
+  }
+  return {balls,near,pick,meter,aim,launch,advance,restore,
+    press(now){if(held&&!held.put&&pressed===null)pressed=now},
+    cancel(){pressed=null},
+    reset(){balls.forEach(restore);score=0},
+    get charging(){return pressed!==null},get held(){return held},
+    get moving(){return balls.some(b=>b.until>0)}}
+}
+if(typeof module!=='undefined')module.exports=createThrowGame;
+
+</script><script>
+function createThrowPlay(T,scene,data,view,turn,dirty){
+  const game=createThrowGame(data),el=id=>document.getElementById(id);
+  const ui=el('throwUI'),gauge=el('throwGauge'),action=el('throwAction'),drop=el('throwDrop');
+  const text=action.querySelector('span'),result=el('throwResult');
+  const label=el('throwLabel'),hint=el('throwHint'),needle=el('throwNeedle');
+  const bar=el('throwBar'),target=el('throwTarget'),force=el('throwForce');
+  const ballShape=new T.SphereGeometry(1,32,20),disc=new T.CircleGeometry(1,24);
+  const steel=new T.MeshStandardMaterial({color:0x4e6376,metalness:.36,roughness:.32});
+  const leather=new T.MeshStandardMaterial({color:0xf47a27,roughness:.73});
+  const rubber=new T.MeshStandardMaterial({color:0x322821,roughness:.94});
+  const seams=new T.Group();
+  // Curved leather panels and two great circles.
+  for(let i=0;i<4;i++){
+    const points=[];
+    for(let k=0;k<64;k++){
+      const a=k*Math.PI/32,x=Math.sin(a),y=Math.cos(a);
+      points.push((i===0?new T.Vector3(0,x,y):i===1?new T.Vector3(x,0,y):
+        new T.Vector3(x,y,(i===2?1:-1)*(.48+.34*x*x))).normalize())
+    }
+    seams.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points,true),64,.023,4,true),rubber))
+  }
+  const assets=game.balls.map(b=>{
+    const mesh=new T.Mesh(ballShape,b.put?steel:leather);
+    mesh.name=b.put?'沙地 · 铅球':'西北球场 · 篮球';
+    mesh.scale.setScalar(b.r);mesh.receiveShadow=true;
+    if(!b.put)mesh.add(seams.clone());
+    const shadow=new T.Mesh(disc,new T.MeshBasicMaterial({color:0x312317,transparent:true,opacity:.28,depthWrite:false}));
+    shadow.rotation.x=-Math.PI/2;shadow.scale.setScalar(b.r*1.14);
+    const marker=new T.Mesh(new T.RingGeometry(.33,.37,40),new T.MeshBasicMaterial({color:0xfff4b4,side:T.DoubleSide}));
+    marker.rotation.x=-Math.PI/2;
+    scene.add(mesh,shadow,marker);
+    return {b,mesh,shadow,marker}
+  });
+  let nearby=null,notice='',expires=0,shown=null,release=0,source=null;
+  const hand=new T.Vector3();
+  function drawBalls(now,camera,feet,visible,angle){
+    const p=view().p;
+    for(const {b,mesh,shadow,marker} of assets){
+      const carrying=b===game.held;
+      marker.visible=b===nearby&&!carrying;
+      shadow.visible=!carrying;
+      if(carrying){
+        if(visible){
+          const side=b.put?.28:.15,front=b.put?.29:.46;
+          mesh.position.set(p.x+front*Math.sin(angle)+side*Math.cos(angle),feet+(b.put?1.49:1.62),
+            p.z-front*Math.cos(angle)+side*Math.sin(angle))
+        }else{
+          hand.set(.21,-.24,-.69).applyQuaternion(camera.quaternion);
+          mesh.position.copy(camera.position).add(hand)
+        }
+      }else{
+        mesh.position.set(b.x,b.y,b.z);
+        if(b.state==='flying')mesh.rotation.x=(b.until-now)*.008;
+        shadow.position.set(b.x,b.field.y+.013,b.z);
+        shadow.material.opacity=.28/(1+Math.max(0,b.y-b.r-b.field.y));
+        marker.position.set(b.x,b.field.y+.015,b.z)
+      }
+    }
+  }
+  function cancel(){source=null;game.cancel();dirty()}
+  function reset(){
+    cancel();game.reset();shown=nearby=null;release=expires=0;
+    ui.hidden=result.hidden=true;drawBalls(0)
+  }
+  function start(put){
+    const b=game.balls[put?1:4];
+    return {x:b.x-(put?1.72:.86),z:b.z+(put?-.86:1.72),y:b.field.y,angle:put?Math.PI/2:0}
+  }
+  function report(b,message,now){
+    shown=b;notice=message;expires=now+(b.put?5000:2350)
+  }
+  function shoot(now){
+    const {p,yaw}=view();
+    const {b,level,angle}=game.launch(p,yaw,now);
+    release=now+340;turn(angle,b.put,false);
+    report(b,b.put?putNames[level]:'投篮中…',now);
+    cancel()
+  }
+  function down(key){
+    const {p,yaw,canPlay}=view(),now=performance.now();
+    if(!canPlay||source!==null)return;
+    const b=game.held;
+    if(!b){
+      const next=game.near(p);
+      if(!next)return;
+      game.pick(next,now);nearby=null;shown=null;release=0;
+      turn(next.put?Math.PI/2:game.aim(p,yaw).angle,next.put,true)
+    }else if(b.put)shoot(now);
+    else{source=key;game.press(now)}
+    dirty()
+  }
+  function up(key){
+    if(source!==key)return;
+    if(game.charging&&view().canPlay)shoot(performance.now());
+    else cancel()
+  }
+  action.onpointerdown=e=>{
+    if(e.button!==0)return;
+    e.preventDefault();action.setPointerCapture(e.pointerId);down(e.pointerId)
+  };
+  action.onpointerup=e=>up(e.pointerId);
+  action.onpointercancel=action.onlostpointercapture=e=>{if(source===e.pointerId)cancel()};
+  action.oncontextmenu=e=>e.preventDefault();
+  // A touch can synthesize a click under the finger after the buttons reflow.
+  drop.onpointerdown=e=>{e.preventDefault();if(game.held)game.restore(game.held);cancel()};
+  drop.onclick=e=>{if(e.detail===0&&game.held){game.restore(game.held);cancel()}};
+  const putNames=['白区 · 轻投','绿区 · 中力','橙区 · 强力','红区 · 全力'];
+  function update(camera,feet,visible,walker){
+    const now=performance.now(),{p,yaw,canPlay}=view();
+    for(const event of game.advance(now))if(event.b===shown)report(event.b,event.text,now);
+    const b=game.held;
+    if(b){
+      const f=b.field;
+      if(Math.abs(p.x-f.x)>f.width/2+1.4||Math.abs(p.z-f.z)>f.depth/2+1.4){
+        game.restore(b);cancel()
+      }
+    }
+    const held=game.held;
+    nearby=canPlay&&!held?game.near(p):null;
+    ui.hidden=!held&&!nearby;
+    drop.hidden=gauge.hidden=!held;
+    result.hidden=!!held||!shown||now>=expires||shown.put&&!shown.until;
+    if(!result.hidden)result.textContent=notice+(shown.put?' · '+Math.ceil((shown.until-now)/1000)+' 秒归位':'');
+    if(nearby)text.textContent=nearby.put?'捡起铅球':'捡起篮球';
+    let angle=yaw;
+    if(held){
+      const guide=game.aim(p,yaw),power=game.meter(now);
+      angle=guide.angle;
+      el('throwDial').hidden=!held.put;bar.hidden=held.put;
+      if(held.put){
+        needle.style.transform='rotate('+power.phase*360+'deg)';
+        label.textContent=putNames[power.level];
+        hint.textContent='指针到红区时最远';
+        text.textContent='投掷铅球'
+      }else{
+        label.textContent='篮筐 '+(guide.d+.4).toFixed(1)+' 米';
+        target.hidden=guide.target>1;
+        target.style.left=Math.min(100,Math.max(0,guide.target*100))+'%';
+        force.style.transform='scaleX('+power.phase+')';
+        hint.textContent=guide.target>1?'太远了，靠近篮筐再投':'按住蓄力，到白线松手';
+        text.textContent=game.charging?'松手投篮':'按住投篮'
+      }
+    }
+    if(held)walker.root.rotation.y=-angle;
+    if(held||now<release)walker.throwPose(held?held.put:shown?.put,held?0:Math.sin((release-now)/340*Math.PI));
+    drawBalls(now,camera,feet,visible,angle)
+  }
+  reset();
+  return {start,reset,down,up,update,cancel,get holding(){return !!game.held},
+    get moving(){return game.moving||!!game.held||!result.hidden||release>performance.now()}}
+}
+
+</script><script>
 // Project every lane onto a single continuous centre line, increasing clockwise
 // from the north end of the eastern straight. Changing lanes adds no distance.
 function createLap(track){
@@ -2855,7 +3441,7 @@ function createTrackRun(track,memory){
     });
     return true
   }
-  return {visit,stop,get active(){return !!lap},reset(){stop();inside=false}}
+  return {visit,stop,get active(){return !!lap},reset(alreadyInside=false){stop();inside=alreadyInside}}
 }
 if(typeof module!=='undefined')module.exports=createLap;
 
@@ -2874,15 +3460,26 @@ function createRoam({T,scene,camera,campus,canvas,renderer,enterOverview,leaveOv
   const keys=new Set();
   let surface,active=false,first=false,yaw,pitch=0,heading,visualY,boom,range=4.6;
   let drag=null,stick=null,sx=0,sy=0,fast=false,travel=0,needsDraw=true,settle=0;
+  const throwing=createThrowPlay(T,scene,campus.userData.throwSports,
+    ()=>({p,yaw,canPlay:active&&!trackRun.active&&!surface.airborne&&!memory?.open&&!el('sports').open}),
+    (angle,put,aiming)=>{
+      heading=yaw=angle;
+      if(aiming)pitch=put?(first?.13:.51):(first?-.16:.24);
+      settle=.55
+    },()=>{needsDraw=true});
   function clear(){
+    throwing.cancel();
     keys.clear();drag=null;stick=null;sx=sy=0;fast=false;
     el('nub').style.transform='';el('run').classList.remove('active')
   }
-  function reset(field){
+  function reset(field,practice){
     clear();surface.land();
-    trackRun.reset();memory?.reset();
+    throwing.reset();trackRun.reset(practice==='put');memory?.reset();
     swingTime=0;
-    if(field){
+    if(practice){
+      const spot=throwing.start(practice==='put');
+      p.set(spot.x,spot.y,spot.z);heading=yaw=spot.angle;pitch=.57
+    }else if(field){
       p.set(field.x-3.8*field.sa,field.turf,field.z+3.8*field.ca);
       heading=yaw=Math.atan2(field.sa,field.ca);pitch=.69
     }else{
@@ -2906,12 +3503,13 @@ function createRoam({T,scene,camera,campus,canvas,renderer,enterOverview,leaveOv
     leaveOverview();active=true;
     document.body.classList.add('walking');
     el('walkUI').hidden=false;
-    mode(false);reset(Number.isInteger(pitchIndex)?football.kickoff(pitchIndex):null);
+    mode(false);reset(Number.isInteger(pitchIndex)?football.kickoff(pitchIndex):null,
+      pitchIndex==='put'||pitchIndex==='basket'?pitchIndex:null);
     el('wander').blur();update(0)
   }
   function exit(){
     if(!active)return;
-    trackRun.reset();memory?.reset();
+    trackRun.reset();memory?.reset();throwing.reset();
     clear();surface.land();active=false;player.visible=false;
     football.showTarget(null);
     document.body.classList.remove('walking');el('walkUI').hidden=true;
@@ -2926,7 +3524,7 @@ function createRoam({T,scene,camera,campus,canvas,renderer,enterOverview,leaveOv
     const x=down('KeyD')-down('KeyA')+sx;
     const f=down('KeyW')+down('ArrowUp')-down('KeyS')-down('ArrowDown')-sy;
     const input=Math.hypot(x,f), running=fast||keys.has('ShiftLeft')||keys.has('ShiftRight');
-    if(!needsDraw&&!turn&&!input&&!surface.airborne&&settle<=0&&!football.moving())return;
+    if(!needsDraw&&!turn&&!input&&!surface.airborne&&settle<=0&&!football.moving()&&!throwing.moving)return;
     const sin=Math.sin(yaw),cos=Math.cos(yaw);
     const speed=input>.02?dt*(running?5.3:2.65)/Math.max(1,input):0;
     const dx=(f*sin+x*cos)*speed,dz=(x*sin-f*cos)*speed;
@@ -2947,6 +3545,7 @@ function createRoam({T,scene,camera,campus,canvas,renderer,enterOverview,leaveOv
     }else settle-=dt;
     visualY+=(p.y-visualY)*(1-Math.exp(-dt*16));
     const feet=surface.airborne?p.y+surface.lift:visualY;
+    if(throwing.holding)heading=yaw;
     player.position.set(p.x,feet,p.z);player.rotation.y=-heading;
     walker.pose(dt,distance,running,surface.lift,Math.sin(Math.PI*swingTime/.28));
     swingTime=Math.max(0,swingTime-dt);
@@ -2966,6 +3565,7 @@ function createRoam({T,scene,camera,campus,canvas,renderer,enterOverview,leaveOv
     camera.fov=first?72:74;camera.near=.045;camera.far=1800;camera.updateProjectionMatrix();
     scene.fog.density=.00048;
     el('north').style.transform='rotate('+(-yaw)+'rad)';
+    throwing.update(camera,feet,player.visible,walker);
     renderer.render(scene,camera);
     const marker=el('wicket');
     label.copy(door).project(camera);
@@ -2980,6 +3580,7 @@ function createRoam({T,scene,camera,campus,canvas,renderer,enterOverview,leaveOv
   el('wander').onclick=()=>start();el('leave').onclick=exit;
   el('respawn').onclick=()=>reset();
   el('playLarge').onclick=()=>start(0);el('playSmall').onclick=()=>start(1);
+  el('playPut').onclick=()=>start('put');el('playBasket').onclick=()=>start('basket');
   function shoot(){
     if(active&&!surface.airborne&&football.shoot(p,yaw)){
       heading=yaw;swingTime=.28;settle=.45;needsDraw=true
@@ -2991,7 +3592,7 @@ function createRoam({T,scene,camera,campus,canvas,renderer,enterOverview,leaveOv
   el('first').onclick=()=>{if(!first)mode(true)};
   el('third').onclick=()=>{if(first)mode(false)};
   const bindings=['KeyW','KeyS','KeyA','KeyD','KeyQ','KeyE','ArrowUp','ArrowDown',
-    'ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','KeyR','KeyV','KeyF','KeyK','Escape','Space'];
+    'ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','KeyR','KeyV','KeyF','KeyK','KeyG','Escape','Space'];
   addEventListener('keydown',e=>{
     if(memory?.open||el('sports').open||e.ctrlKey||e.altKey||e.metaKey||e.isComposing||document.querySelector('dialog').open)return;
     if(e.code==='KeyM'){if(!e.repeat)active?exit():start();return}
@@ -3001,11 +3602,12 @@ function createRoam({T,scene,camera,campus,canvas,renderer,enterOverview,leaveOv
     if(e.code==='Escape')trackRun.active?trackRun.stop():exit();
     else if(e.code==='Space')jump();
     else if(e.code==='KeyK')shoot();
+    else if(e.code==='KeyG')throwing.down('keyboard');
     else if(e.code==='KeyV'||e.code==='KeyF')mode(!first);
     else if(e.code==='KeyR')reset();
     else keys.add(e.code)
   });
-  addEventListener('keyup',e=>keys.delete(e.code));
+  addEventListener('keyup',e=>{keys.delete(e.code);if(e.code==='KeyG')throwing.up('keyboard')});
   addEventListener('blur',clear);
   document.addEventListener('visibilitychange',clear);
   canvas.addEventListener('pointerdown',e=>{
@@ -3764,11 +4366,309 @@ function createRally(kind,level=1,random=Math.random,sound=()=>{}){
 if(typeof module!=='undefined')module.exports=createRally;
 
 </script><script>
+// Positive pieces belong to the player. All moves address intersections, row-major.
+const campusChess=(()=>{
+  const dirs=[[1,0],[0,1],[1,1],[1,-1]];
+  function streak(b,i){
+    if(!b[i])return;
+    for(const [dx,dy] of dirs){
+      const row=[i];
+      for(const s of [1,-1]){
+        let x=i%15,y=Math.floor(i/15);
+        while(true){
+          x+=s*dx;y+=s*dy;
+          if(x<0||x>=15||b[y*15+x]!==b[i])break;
+          row.push(y*15+x)
+        }
+      }
+      if(row.length>=5)return row
+    }
+  }
+  function threat(b,i,side){
+    let total=0;
+    for(const [dx,dy] of dirs){
+      const run=[];
+      for(let n=-5;n<=5;n++){
+        const x=i%15+n*dx,y=Math.floor(i/15)+n*dy;
+        run.push(x<0||x>=15||y<0||y>=15?-1:n===0?1:b[y*15+x]*side)
+      }
+      let best=0;
+      for(let a=1;a<=5;a++){
+        const cells=run.slice(a,a+5);
+        if(cells.includes(-1))continue;
+        const count=cells.reduce((v,u)=>v+u,0);
+        if(count===5)return 1e7;
+        const left=run.indexOf(1,a),right=run.lastIndexOf(1,a+4);
+        const open=run[left-1]===0&&run[right+1]===0&&right-left===count-1;
+        best=Math.max(best,(open?[0,1,25,850,60000]:[0,1,8,140,5600])[count])
+      }
+      total+=best
+    }
+    return total
+  }
+  function ranked(b,side){
+    const near=new Set();
+    b.forEach((v,i)=>{
+      if(!v)return;
+      for(let y=Math.max(0,Math.floor(i/15)-2);y<=Math.min(14,Math.floor(i/15)+2);y++)
+        for(let x=Math.max(0,i%15-2);x<=Math.min(14,i%15+2);x++)if(!b[y*15+x])near.add(y*15+x)
+    });
+    return Array.from(near,i=>{
+      const attack=threat(b,i,side),defend=threat(b,i,-side);
+      return {i,score:attack+defend*.91-.05*Math.hypot(i%15-7,Math.floor(i/15)-7)}
+    }).sort((a,b)=>b.score-a.score)
+  }
+  function gomoku(b,level=1){
+    const moves=ranked(b,-1);
+    if(!moves.length)return b[112]?null:112;
+    if(moves[0].score>1e6)return moves[0].i;
+    if(!level)return moves[Math.floor(Math.random()*Math.min(4,moves.length))].i;
+    if(level===1)return moves[0].i;
+    let top=-Infinity,choice;
+    for(const {i,score} of moves.slice(0,7)){
+      b[i]=-1;
+      const reply=ranked(b,1)[0];
+      b[i]=0;
+      const value=score-.55*(reply?.score||0);
+      if(value>top){top=value;choice=i}
+    }
+    return choice
+  }
+
+  // General, adviser, elephant, horse, chariot, cannon, soldier.
+  function initial(){
+    const b=Array(90).fill(0);
+    for(const s of [1,-1]){
+      const put=(i,p)=>b[s>0?89-i:i]=p*s;
+      [5,4,3,2,1,2,3,4,5].forEach((p,i)=>put(i,p));
+      put(19,6);put(25,6);
+      for(let i=27;i<=35;i+=2)put(i,7)
+    }
+    return b
+  }
+  const axes=[[1,0],[0,1],[-1,0],[0,-1]],diags=[[1,1],[1,-1],[-1,1],[-1,-1]];
+  function pseudo(b,side,visit){
+    for(let f=0;f<90;f++){
+      const p=b[f]*side;
+      if(p<=0)continue;
+      const x=f%9,y=Math.floor(f/9);
+      const home=r=>side===1?r>=5:r<=4;
+      function add(a,r){
+        if(a>=0&&a<9&&r>=0&&r<10&&b[r*9+a]*side<=0)visit(f,r*9+a)
+      }
+      if(p===1||p===2){
+        for(const [dx,dy] of p===1?axes:diags){
+          if(x+dx>=3&&x+dx<=5&&(side===1?y+dy>=7:y+dy<=2))add(x+dx,y+dy)
+        }
+        if(p===1)for(let t=f-9*side;t>=0&&t<90;t-=9*side){
+          if(b[t]){if(b[t]===-side)visit(f,t);break}
+        }
+      }else if(p===3){
+        for(const [dx,dy] of diags)
+          if(home(y+2*dy)&&!b[f+dx+dy*9])add(x+2*dx,y+2*dy)
+      }else if(p===4){
+        for(const [dx,dy] of axes)if(!b[f+dx+dy*9])
+          for(const s of [1,-1])add(x+dx*2+dy*s,y+dy*2+dx*s)
+      }else if(p===7){
+        add(x,y-side);
+        if(!home(y)){add(x-1,y);add(x+1,y)}
+      }else{
+        for(const [dx,dy] of axes){
+          let screen=false;
+          for(let a=x+dx,r=y+dy;a>=0&&a<9&&r>=0&&r<10;a+=dx,r+=dy){
+            const t=r*9+a;
+            if(!b[t]){if(!screen)visit(f,t);continue}
+            if(p===6&&!screen){screen=true;continue}
+            if(b[t]*side<0)visit(f,t);
+            break
+          }
+        }
+      }
+    }
+  }
+  function checked(b,side){
+    const king=b.indexOf(side);
+    if(king<0)return true;
+    let hit=false;
+    pseudo(b,-side,(_,t)=>{if(t===king)hit=true});
+    return hit
+  }
+  function legal(b,side){
+    const moves=[];
+    if(!b.includes(side))return moves;
+    pseudo(b,side,(f,t)=>{
+      const old=b[t],p=b[f];b[t]=p;b[f]=0;
+      if(!checked(b,side))moves.push([f,t]);
+      b[f]=p;b[t]=old
+    });
+    return moves
+  }
+  function play(b,[f,t]){
+    const next=b.slice();next[t]=b[f];next[f]=0;return next
+  }
+  const value=[0,30000,205,210,445,960,475,100];
+  function evaluate(b){
+    let score=0;
+    for(let i=0;i<90;i++)if(b[i]){
+      const s=Math.sign(b[i]),p=b[i]*s,advance=s>0?9-Math.floor(i/9):Math.floor(i/9);
+      let bonus=p>=4?4-Math.abs(i%9-4):0;
+      if(p===7)bonus+=advance>=5?28:advance*2;
+      if(p===4&&advance>=2)bonus+=20;
+      score+=s*(value[p]+bonus*4)
+    }
+    return score
+  }
+  const captures=b=>(a,c)=>value[Math.abs(b[c[1]])]-value[Math.abs(b[a[1]])];
+  function xiangqi(b,level=1){
+    let nodes=0;
+    function search(pos,side,depth,alpha,beta){
+      nodes++;
+      if(!pos.includes(side))return -50000-depth;
+      if(!depth||nodes>9500)return evaluate(pos)*side;
+      const moves=legal(pos,side).sort(captures(pos));
+      if(!moves.length)return -50000-depth;
+      let best=-Infinity;
+      for(const m of moves){
+        const n=-search(play(pos,m),-side,depth-1,-beta,-alpha);
+        best=Math.max(best,n);alpha=Math.max(alpha,n);
+        if(alpha>=beta)break
+      }
+      return best
+    }
+    let best=-Infinity,pick=null;
+    for(const m of legal(b,-1).sort(captures(b))){
+      const n=-search(play(b,m),1,level,-Infinity,-best)+(level===0?Math.random()*60:0);
+      if(n>best){best=n;pick=m}
+    }
+    return pick
+  }
+  return {streak,gomoku,initial,legal,checked,play,xiangqi}
+})();
+if(typeof module!=='undefined')module.exports=campusChess;
+
+</script><script>
+function campusBoards(dialog,difficulty){
+  const el=id=>document.getElementById(id),svg=el('chessBoard'),engine=campusChess;
+  let kind,chess,b,history,last,selected,legal,waiting,timer,result,winning;
+  const dot=(x,y,r,c,attrs='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${attrs}/>`;
+  function draw(){
+    const w=chess?9:15,h=chess?10:15,d=40,W=w*d,H=h*d;
+    const X=i=>20+i%w*d,Y=i=>20+Math.floor(i/w)*d;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    let art=`<defs>
+      <linearGradient id="wood" x2=".3" y2="1"><stop stop-color="#f8dca6"/><stop offset="1" stop-color="#dfa965"/></linearGradient>
+      <radialGradient id="whiteStone" cx=".32" cy=".27" r=".78"><stop stop-color="white"/><stop offset="1" stop-color="#d8d5c9"/></radialGradient>
+      <radialGradient id="blackStone" cx=".32" cy=".27" r=".78"><stop stop-color="#666963"/><stop offset=".6" stop-color="#222927"/><stop offset="1" stop-color="#101514"/></radialGradient>
+    </defs><rect width="${W}" height="${H}" fill="url(#wood)"/>
+    <rect x="5" y="5" width="${W-10}" height="${H-10}" rx="7" stroke="#9c642d" stroke-width="1.3"/>
+    <g stroke="#714216" stroke-width="1.1">`;
+    for(let row=0;row<h;row++)art+=`<path d="M20 ${20+row*d}h${W-40}"/>`;
+    for(let col=0;col<w;col++)
+      art+=`<path d="M${20+col*d} 20${chess&&col&&col<w-1?'v160m0 40v160':'v'+(H-40)}"/>`;
+    if(chess){
+      art+='<path d="M140 20l80 80m0-80l-80 80m0 200l80 80m0-80l-80 80"/>';
+      for(let i of [19,25,27,29,31,33,35,54,56,58,60,62,64,70])
+        for(let s of [-1,1])if(X(i)+s*9>20&&X(i)+s*9<W-20)
+          for(let t of [-1,1])art+=`<path d="M${X(i)+s*10} ${Y(i)+t*4}h${-6*s}v${t*6}"/>`;
+      art+='<g fill="#774321" stroke="none" font-size="21" text-anchor="middle" font-family="KaiTi,STKaiti,serif"><text x="94" y="207">楚 河</text><text x="266" y="207">汉 界</text></g>'
+    }else for(let i of [48,56,112,168,176])art+=dot(X(i),Y(i),4,'#573412');
+    art+='</g>';
+    const options=new Set(legal.filter(m=>m[0]===selected).map(m=>m[1]));
+    let targets='';
+    b.forEach((p,i)=>{
+      const x=X(i),y=Y(i);
+      if(last?.includes(i))art+=dot(x,y,19,'#fff7ac','stroke="#c66c22" stroke-width="1.6"');
+      if(p){
+        art+=dot(x+1,y+2,17,'#3d180952');
+        if(chess){
+          const c=p>0?'#ae2c20':'#253b39',name=(p>0?' 帅仕相马车炮兵':' 将士象馬車砲卒')[Math.abs(p)];
+          art+=dot(x,y,17,'#ffdfa2','stroke="#894824"')+dot(x,y,14.7,'none',`stroke="${c}"`);
+          art+=`<text x="${x}" y="${y+7.3}" font-size="21" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-weight="700" fill="${c}">${name}</text>`
+        }else{
+          art+=dot(x,y,17,p>0?'url(#blackStone)':'url(#whiteStone)');
+          if(last?.includes(i))art+=dot(x,y,4.8,'#e44b28')
+        }
+      }
+      if(i===selected||winning?.includes(i)||options.has(i))
+        art+=dot(x,y,options.has(i)&&!p?6:18,options.has(i)&&!p?'#176452':'none','stroke="#167460" stroke-width="3"');
+      targets+=`<rect data-i="${i}" fill="transparent" x="${x-20}" y="${y-20}" width="40" height="40"/>`
+    });
+    svg.innerHTML=art+targets;
+    el('boardUndo').disabled=!history.length;
+    const check=chess&&!result&&engine.checked(b,waiting?-1:1);
+    el('boardTurn').textContent=result||(waiting?'AI 思考中…':check?'请应将':chess?'你执红棋':'你执黑棋');
+    el('boardHelp').textContent=result?'可以悔棋或重新开局。':waiting?(check?'将军！':'等对手落子后继续。'):
+      chess?(selected<0?'选中红棋，再点绿色标记移动。':options.size?'点绿色标记走棋，再点原棋取消。':'这枚棋子暂时不能走。'):'点击交叉点落子，横、竖或斜向连成五子获胜。'
+  }
+  function reset(){
+    clearTimeout(timer);
+    b=chess?engine.initial():Array(225).fill(0);
+    history=[];last=null;selected=-1;legal=chess?engine.legal(b,1):[];
+    waiting=false;result='';winning=null;draw()
+  }
+  function finishMove(move,side){
+    selected=-1;
+    if(chess){
+      b=engine.play(b,move);last=move;legal=engine.legal(b,-side);
+      if(!legal.length)result=side>0?'你赢了':'AI 获胜';
+      else if(side<0&&history.filter(h=>h.b.every((v,i)=>b[i]===v)).length>=2)result='重复局面 · 和棋'
+    }else{
+      b[move]=side;last=[move];winning=engine.streak(b,move);
+      if(winning)result=side>0?'你赢了':'AI 获胜';
+      else if(!b.includes(0))result='和棋'
+    }
+    waiting=side>0&&!result;
+    draw();
+    if(waiting)timer=setTimeout(()=>{
+      if(!dialog.open||!waiting)return;
+      finishMove(chess?engine.xiangqi(b,difficulty()):engine.gomoku(b,difficulty()),-1)
+    },360)
+  }
+  svg.onclick=e=>{
+    const hit=e.target.closest('[data-i]');
+    if(!hit||result||waiting)return;
+    const i=Number(hit.dataset.i);
+    if(chess&&b[i]>0){selected=selected===i?-1:i;draw();return}
+    const move=chess?legal.find(([f,t])=>f===selected&&t===i):i;
+    if(chess?!move:b[i]!==0)return;
+    history.push({b:b.slice(),last});
+    finishMove(move,1)
+  };
+  el('boardUndo').onclick=()=>{
+    if(!history.length)return;
+    clearTimeout(timer);
+    ({b,last}=history.pop());selected=-1;waiting=false;result='';winning=null;
+    legal=chess?engine.legal(b,1):[];draw()
+  };
+  function start(game){
+    kind=game;chess=kind==='xiangqi';
+    dialog.classList.add('playingBoard');dialog.setAttribute('aria-labelledby','boardTitle');
+    el('boardGame').hidden=false;
+    el('boardTitle').textContent=chess?'中国象棋':'五子棋';
+    el('boardMeta').textContent=(chess?'东亭':'西亭')+' · '+['入门','标准','挑战'][difficulty()];
+    reset();
+    if(!dialog.open)dialog.showModal();
+    el('boardExit').focus()
+  }
+  el('playGomoku').onclick=()=>start('gomoku');
+  el('playXiangqi').onclick=()=>start('xiangqi');
+  el('boardReset').onclick=reset;
+  el('boardExit').onclick=()=>dialog.close();
+  dialog.addEventListener('close',()=>{
+    clearTimeout(timer);waiting=false;
+    dialog.classList.remove('playingBoard');el('boardGame').hidden=true;
+    dialog.setAttribute('aria-labelledby','sportsTitle')
+  });
+  return {start}
+}
+
+</script><script>
 function campusSports({T,scene,camera,campus,renderer,roam,refresh}){
   const byId=id=>document.getElementById(id),dialog=byId('sports'),hud=byId('playHUD');
   const courts=campus.userData.courts,levels=Array.from(byId('sportsLevel').children);
   const prompt=byId('courtPlay'),keys=new Set(),touch=new Map();
   let level=1,nearby,match,paused=false,view,original,audio;
+  const boards=campusBoards(dialog,()=>level);
   const kits={};
   const direction=()=>Number(keys.has(1)||[...touch.values()].includes(1))-Number(keys.has(-1)||[...touch.values()].includes(-1));
   function selectLevel(i){
@@ -3779,6 +4679,7 @@ function campusSports({T,scene,camera,campus,renderer,roam,refresh}){
   function open(){
     if(match||dialog.open||document.querySelector('dialog[open]'))return;
     roam.freeze();
+    if(nearby?.title){boards.start(nearby.kind);return}
     for(const kind of ['table','bird']){
       const list=courts.filter(c=>c.kind===kind);
       const target=viewTarget();
@@ -3804,6 +4705,10 @@ function campusSports({T,scene,camera,campus,renderer,roam,refresh}){
     let best=Infinity,candidate=null;
     if(roam.active&&!roam.runningLap){
       const p=roam.position;
+      for(const c of campus.userData.pavilions){
+        const distance=(p.x-c.x)**2+(p.z-c.z)**2;
+        if(Math.abs(p.y-c.y)<.8&&distance<3.35**2&&distance<best){best=distance;candidate=c}
+      }
       for(const c of courts){
         const dx=Math.abs(p.x-c.x),dz=Math.abs(p.z-c.z),table=c.kind==='table';
         if(Math.abs(p.y-c.y)>.65||dx>(table?2.1:3.8)||dz>(table?3:7.4))continue;
@@ -3813,7 +4718,7 @@ function campusSports({T,scene,camera,campus,renderer,roam,refresh}){
     }
     if(nearby!==candidate){
       nearby=candidate;prompt.hidden=!nearby;
-      if(nearby)prompt.textContent=(nearby.kind==='table'?'乒乓球':'羽毛球')+' · 挑战 AI  (E)'
+      if(nearby)prompt.textContent=(nearby.title||(nearby.kind==='table'?'乒乓球':'羽毛球'))+' · 挑战 AI  (E)'
     }
   }
   function makeKit(table){
@@ -4057,7 +4962,8 @@ const views=[
   ['长楼东通道',773.12,441,2,0,.018,14],
   ['艺术楼',562,1014,9,-.85,.27,96],
   ['折桂楼',562,837,10,-.33,.8,290,'M3 20h18M5 20V5h14v15M8 9h8M8 13h8M11 20v-3h2v3'],
-  ['中梁',1111,909,10,.28,.85,320,'M2 20h20M4 20V4h10v16m0-12h6v12M8 8h2m-2 4h2m-2 4h2m7-4h.5m-.5 4h.5']
+  ['中梁',1111,909,10,.28,.85,320,'M2 20h20M4 20V4h10v16m0-12h6v12M8 8h2m-2 4h2m-2 4h2m7-4h.5m-.5 4h.5'],
+  ...campus.userData.pavilions.map(p=>[p.title+'亭',p.planX,p.planZ,2.6,.28,.21,12])
 ];
 const state={},vec=new T.Vector3(),clamp=T.MathUtils.clamp;
 let active=0,flight,auto=false,dirty=true,last=0;
@@ -4192,6 +5098,7 @@ const buildingPins=[[23,562,758,23],[3,897,800,23],[24,1111,909,25],[5,738,520,2
  [22,562,1014,9],[11,897,963,8]];
 const buildingIds=new Set(buildingPins.map(([i])=>i));
 const labels=[
+ ...views.slice(25).map(([title,x,z],i)=>[title,x,z,6,25+i]),
  ...buildingPins.map(([i,x,z,h])=>[views[i][0],x,z,h,i]),
  ...views.slice(9,23).map(([name,x,z,y],i)=>[name,x,z,Math.max(y,1.2),9+i])
    .filter(pin=>!buildingIds.has(pin[4])),
@@ -4325,164 +5232,28 @@ chooseClimate(0,0);preset(0,true);draw();$('#status').remove();requestAnimationF
 
 </script>
 <script>
-// Original scores. Each character is an eighth note: 1–7 are scale degrees,
-// 8–c continue into the next octave, "-" sustains and "." is a rest.
-const campusScores=[
-  {
-    title:'樱花落在课本上',style:'钢琴与弦乐',key:62,bpm:94,lead:'piano',color:'#b86174',
-    verse:'15364251',chorus:'45362451',
-    a:'3-565-32 2--.123- 5-323-57 6---..56 8-6-5-32 4-346--5 2--.2352 1----.12',
-    b:'6-8-9-86 5--.5789 a-9-7-53 6---.356 8-9-a-98 6---5368 7-5-2-32 1-------'
-  },
-  {
-    title:'跑道上的风',style:'电吉他与轻鼓',key:60,bpm:120,lead:'pluck',color:'#24867e',
-    verse:'16451425',chorus:'15644511',
-    a:'.335-6-5 3--.321- .446-8-6 5-232-1. 3-5.6553 4-6.8686 6-4-2434 5---.235',
-    b:'8-8.9-a8 7-5.57-5 6-68a-98 6--.4356 8-6.889a 9-7.5752 3-35.232 1----.55'
-  },
-  {
-    title:'桂花香的放学路',style:'木吉他圆舞曲',key:65,bpm:80,lead:'nylon',color:'#af7227',
-    verse:'16452345',chorus:'43642511',
-    a:'5--321 3-6-53 4--.34 2---12 4-6-54 3--.23 6-5-43 2----5',
-    b:'6-8-98 7--535 6-8-a9 8--.65 4-6-54 2--532 1-3-52 1-----'
-  },
-  {
-    title:'晚自习的星光',style:'钟琴与电钢琴',key:59,bpm:74,lead:'bell',color:'#5d6da3',
-    verse:'64362451',chorus:'14256341',
-    a:'3---6-53 1--.346- 5---7-5- 3----.32 4---6-86 5-4-3--- 2--.5-72 1-------',
-    b:'5--.8-9- a---8-6- 4-6-8--6 7---5--- 3--.6-8- 7-5-3--2 4---6-5- 3-------'
-  }
-];
-
-// Render off the UI thread. The same function also runs in Node for audio checks.
-function renderCampusScore(song){
-  const rate=24000,beat=60/song.bpm,bar=song.a.indexOf(' ')*beat/2;
-  const frames=Math.ceil((36*bar+2)*rate);
-  const left=new Float32Array(frames),right=new Float32Array(frames);
-  const {sin,exp,PI,pow}=Math,bank=new Map();
-  let seed=321;
-  const noise=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/2147483648-1);
-  function sample(voice,midi){
-    const id=voice+midi;
-    if(bank.has(id))return bank.get(id);
-    const freq=440*pow(2,(midi-69)/12),omega=2*PI*freq;
-    const n=Math.ceil(rate*({kick:.45,hat:.16,snap:.26,bass:2,pad:4}[voice]||3));
-    const data=new Float32Array(n);
-    let last=0;
-    for(let i=0;i<n;i++){
-      const t=i/rate,p=t*omega;
-      let s;
-      switch(voice){
-        case 'piano':
-          s=(sin(p)+.36*sin(1.0017*p)+exp(-2.4*t)*(.48*sin(2.002*p)+.2*sin(3.008*p)+.12*sin(4.02*p)))*exp(-1.65*t);break;
-        case 'bell':
-          s=sin(p)*exp(-1.7*t)+(.38*sin(2.006*p)+.2*sin(4.16*p)+.09*sin(6.3*p))*exp(-5*t);break;
-        case 'nylon':
-          s=(sin(p)+.45*sin(2*p)*exp(-3*t)+.26*sin(3*p)+.16*sin(5*p)*exp(-7*t)+.18*noise()*exp(-110*t))*exp(-2.8*t);break;
-        case 'pluck':
-          s=(sin(p+.55*sin(2*p)*exp(-7*t))+.33*sin(2*p)+.17*sin(3.004*p))*exp(-3.3*t);break;
-        case 'pad':
-          s=(sin(p*.997)+sin(p*1.003)+.45*sin(2*p))*.45*(1-exp(-5*t));break;
-        case 'bass':
-          s=(sin(p)+.25*sin(2*p)+.14*sin(3*p))*exp(-1.6*t);break;
-        case 'kick':
-          s=sin(2*PI*(51*t+2.2*(1-exp(-48*t))))*exp(-12*t);break;
-        case 'snap':
-          s=(.8*noise()+.42*sin(1190*t))*exp(-19*t);break;
-        case 'hat':{
-          const r=noise();s=(r-last)*exp(-42*t);last=r;break
-        }
-        default:s=sin(p+.88*exp(-4*t)*sin(2*p))*exp(-1.9*t)
-      }
-      data[i]=s*Math.min(1,t*(voice==='pad'?10:280))
-    }
-    bank.set(id,data);return data
-  }
-  const degree=d=>song.key+12*Math.floor((d-1)/7)+[0,2,4,5,7,9,11][(d-1)%7];
-  function note(at,voice,midi,vol,length,pan=0){
-    const data=sample(voice,midi),start=Math.round(rate*at);
-    const count=Math.min(data.length,Math.floor(length*rate),frames-start);
-    const release=Math.min(count,rate*(voice==='pad'?.53:.078));
-    for(let i=0;i<count;i++){
-      const value=data[i]*vol*Math.min(1,(count-i)/release);
-      left[start+i]+=value*(1-pan);right[start+i]+=value*(1+pan)
-    }
-  }
-  const fast=song.lead==='pluck',waltz=song.lead==='nylon',night=song.lead==='bell';
-  const chords=song.verse.slice(0,4)+song.verse+song.chorus+'6245'+song.chorus+'4251';
-  const a=song.a.split(' '),b=song.b.split(' ');
-  for(let m=0;m<36;m++){
-    const at=m*bar,root=Number(chords[m]),full=m>=4&&m<32,hook=m>=12&&m<20||m>=24&&m<32;
-    const chord=[root,root+2,root+4,root+7].map(d=>degree(d)-12);
-    const bass=degree(root)-24,level=m>32?.72:1;
-    const backing=fast?'nylon':waltz?'piano':night?'keys':'nylon';
-    const pattern=waltz?[0,2,1,3,2,1]:fast?[0,2,1,2,3,1,2,1]:[0,2,1,3,2,1,2,3];
-    pattern.forEach((k,j)=>{
-      if(m===35&&j>3||night&&j%2===1&&!hook)return;
-      note(at+j*beat/2+.006*(j%2),backing,chord[k],level*(j%2?.107:.146),beat*1.75,k%2?-.31:.23)
-    });
-    if(hook||night||m>=20&&m<24){
-      for(let j=0;j<3;j++)note(at,'pad',chord[j],night?.069:.055,bar+.43,(j-1)*.38)
-    }
-    note(at,'bass',bass,full?.28:.175,Math.min(2,bar));
-    if(full&&!night)note(at+beat*2,'bass',bass+(m%2?7:0),.205,beat*.91);
-    if(full&&(fast||hook&&!night)){
-      const v=fast?1:.48;
-      for(let j=0;j<pattern.length;j++){
-        const time=at+j*beat/2;
-        note(time,'hat',0,v*(j%2?.065:.038),.15,.3);
-        if(j===0||j===4&&!waltz||fast&&hook&&j===3)note(time,'kick',0,.34*v,.44);
-        if(j===2||j===6)note(time,'snap',0,.2*v,.25,-.18)
-      }
-    }
-    const phrase=m<4?b[m]:m<12?a[m-4]:m<20?b[m-12]:m<24?a[m-20]:m<32?b[m-24]:['6---','4---','2---','1---'][m-32];
-    for(let j=0;j<phrase.length;j++){
-      const d=parseInt(phrase[j],16);
-      if(!d)continue;
-      let n=1;
-      while(phrase[j+n]==='-')n++;
-      if(m<4&&j>0)continue;
-      const time=at+j*beat/2,pitch=degree(d),len=m<4||m===35?bar:beat*(n*.5+.29);
-      const voice=m<4||m>=20&&m<24?'keys':song.lead;
-      note(time,voice,pitch,(voice==='piano'?.29:.39)*(j===0?1:.89),len,-.04);
-      if(hook)note(time,night?'piano':'keys',pitch-12,.125,len,.19);
-      if(m>=24&&m<32&&j===0)note(time,'bell',pitch+12,.087,len+.26,-.21)
-    }
-  }
-  // Stereo early reflections and short, damped cross-feedback for the tails.
-  const pcm=new ArrayBuffer(44+4*frames),header=new DataView(pcm),samples=new Int16Array(pcm,44);
-  for(const [at,tag] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']]){
-    for(let i=0;i<tag.length;i++)header.setUint8(at+i,tag.charCodeAt(i))
-  }
-  for(const [at,v] of [[4,pcm.byteLength-8],[16,16],[24,rate],[28,4*rate],[40,frames*4]])header.setUint32(at,v,true);
-  for(const [at,v] of [[20,1],[22,2],[32,4],[34,16]])header.setUint16(at,v,true);
-  for(let i=0;i<frames;i++){
-    if(i>7123){
-      left[i]+=.11*right[i-3653]+.14*right[i-7123];
-      right[i]+=.12*left[i-4283]+.135*left[i-6571]
-    }
-    const gain=29500*Math.min(1,(frames-i)/rate);
-    samples[2*i]=gain*Math.tanh(left[i]);samples[2*i+1]=gain*Math.tanh(right[i])
-  }
-  return pcm
-}
-
-</script><script>
-// One audio element for the whole visit, independent of cameras and seasons.
+// One audio element for bundled tracks and session-only file imports.
 (()=>{
   const get=id=>document.getElementById(id);
   const root=get('music'),toggle=get('musicToggle'),panel=get('musicPanel');
   const playlist=get('songList'),play=get('musicPlay'),seek=get('seek'),volume=get('musicVolume');
-  const audio=new Audio(),hint=get('musicNote'),tip=hint.textContent;
-  const tracks=campusScores.map(s=>({...s,duration:36*s.a.indexOf(' ')*30/s.bpm+2}));
+  const audio=new Audio(),hint=get('musicNote');
+  audio.preload='none';
+  const tracks=[
+    {title:'特别的人',artist:'方大同',src:'media/music/special-person.m4a',color:'#b86174'},
+    {title:'小城夏天',artist:'LBI利比',src:'media/music/small-town-summer.m4a',color:'#24867e'},
+    {title:'起风了',artist:'买辣椒也用券',src:'media/music/the-wind-rises.m4a',color:'#af7227'},
+    {title:'哪里都是你',artist:'队长',src:'media/music/wherever-you-are.m4a',color:'#5d6da3'},
+    {title:'我们俩',artist:'郭顶',src:'media/music/the-two-of-us.m4a',color:'#9b715e'},
+    {title:'Rage Your Dream',artist:'m.o.v.e',src:'media/music/rage-your-dream.m4a',color:'#a44132'}
+  ];
   const stamp=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'–:––';
-  let index=0,requested=false,revision=0,objectURL='',worker=null;
+  let index=0,requested=false,revision=0,objectURL='',resumeSong=false;
   audio.volume=volume.value/100;
 
   function expand(open){
     panel.hidden=!open;
     toggle.setAttribute('aria-expanded',open);
-    if(open&&!audio.src&&!worker)select(index,false)
   }
   toggle.onclick=()=>expand(panel.hidden);
   get('musicClose').onclick=()=>{expand(false);toggle.focus()};
@@ -4509,10 +5280,10 @@ function renderCampusScore(song){
   function update(){
     const track=tracks[index];
     get('songName').textContent=track.title;
-    get('songStyle').textContent=track.file?'本地歌曲':'原创纯音乐 · '+track.style;
+    get('songStyle').textContent=[track.artist,track.file?'本地导入':'内置歌曲'].filter(Boolean).join(' · ');
     root.style.setProperty('--record',track.color);
     toggle.querySelector('span').textContent=requested?track.title:'校园音乐';
-    toggle.title=requested?'正在播放 · '+track.title:'校园音乐';
+    toggle.title=requested?'校园音乐 · '+track.title:'校园音乐';
     play.title=requested?'暂停':'播放';
     play.setAttribute('aria-label',play.title);
     play.querySelector('path').setAttribute('d',requested?'M6 5h4v14H6zm8 0h4v14h-4z':'M6 4v16l14-8Z');
@@ -4528,9 +5299,10 @@ function renderCampusScore(song){
     const row=document.createElement('button');
     row.innerHTML='<i></i><span class="songTitle"></span><span class="trackTime"></span>';
     row.firstChild.style.background=track.color;
-    row.title=row.children[1].textContent=track.title;
-    row.lastChild.textContent=track.file?'本地':stamp(track.duration);
-    row.onclick=()=>select(i,true);
+    row.title=[track.title,track.artist].filter(Boolean).join(' · ');
+    row.children[1].textContent=track.title;
+    row.lastChild.textContent=track.file?'本地':track.artist;
+    row.onclick=()=>select(i);
     playlist.append(row)
   }
   function error(message){
@@ -4538,63 +5310,38 @@ function renderCampusScore(song){
   }
   function start(){
     const token=revision;
-    requested=true;hint.textContent=tip;update();
+    requested=true;hint.textContent=tracks[index].file?'导入的歌曲仅在当前页面有效。':'';update();
     audio.play().catch(e=>{
       if(token!==revision||!requested||e.name==='AbortError')return;
       error(e.name==='NotAllowedError'?'请再点一次播放':'无法播放这首歌，请切换曲目或文件')
     })
   }
-  function attach(blob){
-    objectURL=URL.createObjectURL(blob);
-    audio.src=objectURL;hint.textContent=tip;
-    if(requested)start()
-  }
-  function select(i,autoplay){
-    const token=++revision;
+  function select(i){
+    revision++;requested=false;resumeSong=false;
     audio.pause();audio.removeAttribute('src');audio.load();
     if(objectURL){URL.revokeObjectURL(objectURL);objectURL=''}
-    if(worker){worker.terminate();worker=null}
-    index=(i+tracks.length)%tracks.length;requested=autoplay;
+    index=(i+tracks.length)%tracks.length;
     const track=tracks[index];
-    update();progress();
-    if(track.file||track.wav){attach(track.file||track.wav);return}
-    hint.textContent='正在准备音乐…';
-    // Render only selected scores, then reuse their WAVs when revisiting.
-    const code='onmessage=({data})=>{const wav=('+renderCampusScore.toString()+')(data);postMessage(wav,[wav])}';
-    const src=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
-    try{
-      worker=new Worker(src);
-      worker.onmessage=e=>{
-        if(token!==revision)return;
-        worker.terminate();worker=null;
-        track.wav=new Blob([e.data],{type:'audio/wav'});attach(track.wav)
-      };
-      worker.onerror=()=>{
-        if(token!==revision)return;
-        worker.terminate();worker=null;error('音乐加载失败，请点击播放重试')
-      };
-      worker.postMessage(track)
-    }catch{
-      track.wav=new Blob([renderCampusScore(track)],{type:'audio/wav'});attach(track.wav)
-    }finally{URL.revokeObjectURL(src)}
+    if(track.file)objectURL=URL.createObjectURL(track.file);
+    audio.src=objectURL||track.src;
+    start();progress()
   }
   play.onclick=()=>{
     if(requested){requested=false;audio.pause();update()}
-    else if(worker){requested=true;update()}
-    else if(!audio.src||audio.error)select(index,true);
+    else if(!audio.hasAttribute('src')||audio.error)select(index);
     else start()
   };
   audio.onloadedmetadata=()=>{
     tracks[index].duration=audio.duration;
-    playlist.children[index].lastChild.textContent=stamp(audio.duration);progress()
+    progress()
   };
   audio.ontimeupdate=progress;
-  audio.onended=()=>select(index+1,true);
-  audio.onpause=()=>{if(audio.paused&&!audio.ended&&audio.src&&!worker){requested=false;update()}};
+  audio.onended=()=>select(index+1);
+  audio.onpause=()=>{if(audio.paused&&!audio.ended&&audio.hasAttribute('src')){requested=false;update()}};
   audio.onerror=()=>{if(audio.error)error('文件无法播放，请选用浏览器支持的音频')};
   seek.oninput=()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number(seek.value)};
-  get('previousSong').onclick=()=>select(index-1,true);
-  get('nextSong').onclick=()=>select(index+1,true);
+  get('previousSong').onclick=()=>select(index-1);
+  get('nextSong').onclick=()=>select(index+1);
   get('repeatSong').onclick=e=>e.currentTarget.setAttribute('aria-pressed',audio.loop=!audio.loop);
   function mute(value){
     audio.muted=value;get('muteSong').setAttribute('aria-pressed',value)
@@ -4603,16 +5350,25 @@ function renderCampusScore(song){
   volume.oninput=()=>{audio.volume=volume.value/100;mute(false)};
   get('addSongs').onclick=()=>get('songFiles').click();
   get('songFiles').onchange=e=>{
-    const first=tracks.length;
+    let first;
+    const normalize=name=>name.normalize('NFKC').toLowerCase().replace(/[\s_·-]+/g,'');
     for(const file of e.target.files){
-      const track={title:file.name.replace(/\.[^.]+$/,'')||file.name,file,color:'#7d668b'};
-      addRow(track,tracks.length);tracks.push(track)
+      const title=file.name.replace(/\.[^.]+$/,'')||file.name;
+      const found=tracks.findIndex(t=>t.src&&normalize(title).includes(normalize(t.title)));
+      if(found>=0){
+        tracks[found].file=file;delete tracks[found].duration;
+        playlist.children[found].lastChild.textContent='本地';
+        first??=found
+      }else{
+        const track={title,file,color:'#7d668b'};
+        first??=tracks.length;
+        addRow(track,tracks.length);tracks.push(track)
+      }
     }
     e.target.value='';
-    if(tracks.length>first)select(first,true)
+    if(first!==undefined)select(first)
   };
   // Keep the song's position until the run and any reward screening finish.
-  let resumeSong=false;
   const trackAudio=get('trackAudio');
   function suspend(){
     expand(false);
@@ -4623,7 +5379,7 @@ function renderCampusScore(song){
   function resume(){
     if(!resumeSong||!trackAudio.paused||get('memory').open)return;
     resumeSong=false;
-    if(worker){requested=true;update()}else start()
+    start()
   }
   trackAudio.addEventListener('play',suspend);
   trackAudio.addEventListener('pause',resume);
